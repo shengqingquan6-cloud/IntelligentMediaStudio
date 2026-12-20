@@ -1,0 +1,10 @@
+#!/bin/zsh
+set -eu
+root=${0:A:h:h:h}
+dir=$("$root/活动管理" 定位 "$1")
+export MEDIA_ACTIVITY="$1"
+shift
+case "$1" in
+ 剪辑|动效|融媒体|摄影) cmd=$1; shift; cd "$dir"; exec "$root/$cmd" "$@" ;;
+ *) echo '用法 ./在活动 "日期+名称" 剪辑|融媒体|动效|摄影 参数'; exit 2;;
+esac

@@ -1,0 +1,24 @@
+#!/bin/zsh
+set -eu
+r=${0:A:h:h:h}
+p="$r/工具/photo"
+export U2NET_HOME="$p/models" NUMBA_CACHE_DIR="$p/check" NODE_PATH="$r/工具/studio/web/node_modules"
+export PATH="$p/py/bin:$r/工具/LosslessCut.app/Contents/Resources:$PATH"
+cmd=${1:-help}
+(( $# == 0 )) || shift
+case "$cmd" in
+ photo-edit) exec "$p/py/bin/python" "$r/Skills/photo-edit/scripts/pe.py" "$@" ;;
+ raw) exec "$p/raw/bin/python" "$r/Skills/ai-raw-colorist/scripts/colorist.py" "$@" ;;
+ xmp) exec "$p/py/bin/python" "$r/Skills/image-to-lightroom-preset/scripts/export_xmp.py" "$@" ;;
+ film) exec "$p/film/bin/python" "$@" ;;
+ magick) exec "$p/im/bin/magick" "$@" ;;
+ darktable) exec "$p/darktable.app/Contents/MacOS/darktable-cli" "$@" ;;
+ upscayl) exec "$p/Upscayl.app/Contents/Resources/bin/upscayl-bin" -m "$p/Upscayl.app/Contents/Resources/models" -n ultrasharp-4x "$@" ;;
+ sharp) exec node "$@" ;;
+ 抠图) exec "$p/py/bin/python" -c 'from rembg import remove,new_session
+from pathlib import Path
+import sys
+d=remove(Path(sys.argv[1]).read_bytes(),session=new_session("u2netp"))
+with open(sys.argv[2],"xb") as f:f.write(d)' "$@" ;;
+ *) echo '摄影 photo-edit|raw|film|xmp|darktable|upscayl|magick|sharp|抠图 输入 输出' ;;
+esac

@@ -1,0 +1,3 @@
+interface:
+  display_name: "视频素材初筛与节奏粗剪"
+  short_description: "从多条视频中筛选高质量片段，去重并制作节奏粗剪表。"

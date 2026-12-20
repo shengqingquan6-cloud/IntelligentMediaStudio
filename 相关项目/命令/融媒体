@@ -1,0 +1,24 @@
+#!/bin/zsh
+set -eu
+r=${0:A:h:h:h}
+s="$r/工具/studio"
+case "${1:-}" in
+ blender) shift; exec "$s/Blender.app/Contents/MacOS/Blender" "$@" ;;
+ 字幕)
+  activity=$("$r/活动管理" 定位 "${MEDIA_ACTIVITY:?请用 ./在活动 中的活动名指定输出位置}")
+
+  model=${3:-small}
+  case "$model" in small|large-v3) ;; *) exit 2;; esac
+  [[ -f "$2" && -f "$s/$model.bin" ]] || { echo "请检查输入文件和模型"; exit 1; }
+  out=$(mktemp -d "$activity/工程/字幕-XXXXXXXX")
+  echo "$out"
+  "$r/工具/LosslessCut.app/Contents/Resources/ffmpeg" -v error -n -i "$2" -vn -ar 16000 -ac 1 -c:a pcm_s16le "$out/audio.wav"
+  args=(-m "$s/$model.bin" -l "${4:-auto}" -f "$out/audio.wav" -osrt -otxt)
+  cli="$s/whisper-build/bin/whisper-cli"
+  if [[ "${WHISPER_METAL:-0}" == 1 ]]; then
+    "$cli" "${args[@]}" -of "$out/字幕" && exit 0
+  fi
+  exec "$cli" -ng "${args[@]}" -of "$out/字幕-CPU" ;;
+ 摄影) shift; exec /usr/bin/sips -g pixelWidth -g pixelHeight -g format -g profile -g orientation "$@" ;;
+ *) echo '融媒体 摄影 文件 | 字幕 文件 [small或large-v3] [zh或auto] | blender [参数]' ;;
+esac

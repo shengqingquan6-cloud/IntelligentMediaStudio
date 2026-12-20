@@ -1,0 +1,3 @@
+interface:
+  display_name: "三维灯光材质与运镜"
+  short_description: "在本工作室使用 Blender Python 搭建三维场景、布光、设置材质、相机和动画渲染。"

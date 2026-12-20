@@ -1,0 +1,49 @@
+#!/usr/bin/env python3
+import sys,datetime,re
+from pathlib import Path
+root=Path(__file__).resolve().parents[2]/'活动'
+if len(sys.argv)==1:
+ for p in sorted(root.iterdir(),reverse=True):
+  if p.is_dir():print(p.name)
+ sys.exit()
+if len(sys.argv)!=3 or sys.argv[1] not in ('新建','定位','空间检查'):sys.exit('用法 ./活动管理 新建|定位|空间检查 "2030.01.01+城市观察"')
+name=sys.argv[2]
+if not re.fullmatch(r'\d{4}\.\d{2}\.\d{2}\+[^/\\:\x00-\x1f]+',name) or not name[11:].strip():sys.exit('名称须为 YYYY.MM.DD+活动名称')
+datetime.datetime.strptime(name[:10],'%Y.%m.%d')
+p=root/name
+if sys.argv[1]=='新建':
+ if p.exists():sys.exit('同名活动已存在，已保留原文件')
+ p.mkdir()
+ for part in ['素材','工程','成片','其他']:(p/part).mkdir()
+ (p/'其他'/'活动说明.md').write_text('# '+name+'\n\n## 创作目标\n\n## 素材来源与授权\n\n## 版本与交付记录\n\n## 归档与空间检查\n\n待交付确认后检查，未经确认不删除。\n',encoding='utf8')
+if p.is_symlink() or not all((p/d).is_dir() and not (p/d).is_symlink() for d in ('素材','工程','成片','其他')):sys.exit('请先创建活动')
+if sys.argv[1]=='空间检查':
+ import subprocess
+ sizes={}
+ for line in subprocess.check_output(['du','-k','.'],cwd=p,text=True).splitlines():
+  n,path=line.split('\t',1)
+  sizes[Path(path)]=int(n)
+ print('# '+name+' · 空间检查')
+ print(datetime.datetime.now().strftime('%Y-%m-%d %H:%M')+' 本机快照，按磁盘分配统计，不跟随符号链接。')
+ print('\n| 目录 | 占用 |\n|---|---:|')
+ for a in ['素材','工程','成片','其他','.']:
+  n=sizes[Path(a)]
+  print('|',a if a!='.' else '总计','|',f'{n/1048576:.2f} GiB' if n>=1048576 else f'{n/1024:.2f} MiB','|')
+ print('\n## 工程中占用最大的五个目录（一级）\n')
+ rows=sorted(sizes.items(),key=lambda x:-x[1])
+ for a,n in [(a,n) for a,n in rows if a.parent==Path('工程')][:5]:
+  print(f'- `{a}`　{n/1048576:.2f} GiB')
+ print('\n## 待复核目录（按名称筛选，未确认可删）\n')
+ found=[];tiny=[]
+ for a,n in rows:
+  if not a.parts or a.parts[0]!='工程' or a.name.lower() not in {'frames','cache','.cache','__pycache__','缓存','临时帧','试片','预览'}:continue
+  if any(parent in found for parent in a.parents):continue
+  found.append(a)
+  if n<10240:
+   tiny.append(n);continue
+  print(f'- `{a}`　{n/1024:.2f} MiB')
+ if tiny:print(f'- 另有 {len(tiny)} 个小于 10 MiB 的目录，合计 {sum(tiny)/1024:.2f} MiB。')
+ if not found:print('无匹配目录。')
+ print('\n候选目录已包含在工程占用内。尚未验证可恢复性，不计为可释放空间。本次未删除文件。')
+else:
+ print(p)

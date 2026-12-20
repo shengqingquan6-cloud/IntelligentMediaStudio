@@ -1,0 +1,15 @@
+#!/bin/zsh
+set -eu
+root=${0:A:h:h:h}
+app="$root/工具/LosslessCut.app"
+bin="$app/Contents/Resources"
+case ${1:-} in
+  opencut) open https://opencut.app/projects ;;
+  lossless) shift; open -a "$app" "$@" ;;
+  info) "$bin/ffprobe" -v error -show_streams -show_format -of json "$2" ;;
+  cut)
+  activity=$("$root/活动管理" 定位 "${MEDIA_ACTIVITY:?请用 ./在活动 中的活动名指定输出位置}")
+ [[ $# == 5 && -f "$2" && "$5" != */* ]] || exit 2
+    "$bin/ffmpeg" -nostdin -hide_banner -loglevel error -n -ss "$3" -i "$2" -t "$4" -map 0:v:0 -map '0:a?' -c copy "$activity/成片/$5" ;;
+  *) echo '用法 ./剪辑 opencut | lossless [文件] | info 文件 | cut 文件 开始时间 持续时间 输出文件名' ;;
+esac

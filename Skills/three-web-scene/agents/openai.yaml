@@ -1,0 +1,3 @@
+interface:
+  display_name: "网页三维与触控交互"
+  short_description: "用工作室 Three.js 构建可旋转、滚动或触控的网页三维场景。"

@@ -1,0 +1,82 @@
+{
+  "ai-raw-colorist": {
+    "repo": "23J1633/ai-raw-colorist",
+    "ref": "bcad65b83719bc1a0a73c4baa785048b14b2fa5c",
+    "path": "ai-raw-colorist"
+  },
+  "image-to-lightroom-preset": {
+    "repo": "freddyuniverse/image-to-lightroom-preset",
+    "ref": "3ca49a66937eae87cb4da2c9227b6251a575abe5",
+    "path": "."
+  },
+  "photo-edit": {
+    "repo": "yankesswang/photo-editing-skill",
+    "ref": "d72fad29f05353fc887f5d12ca1ac4f073aaa97b",
+    "path": "."
+  },
+  "canvas-design": {
+    "repo": "anthropics/skills",
+    "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/canvas-design"
+  },
+  "remotion-captions": {
+    "repo": "remotion-dev/skills",
+    "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+    "path": "skills/remotion-captions"
+  },
+  "remotion-best-practices": {
+    "repo": "remotion-dev/skills",
+    "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+    "path": "skills/remotion-best-practices"
+  },
+  "remotion-interactivity": {
+    "repo": "remotion-dev/skills",
+    "ref": "5aa7ec5dea3e3f8dcb97345393b05a4f43648e1a",
+    "path": "skills/remotion-interactivity"
+  },
+  "cinetic-studio": {
+    "repo": "Leonxlnx/cinetic",
+    "ref": "3f7836b6b7b49f09c4b9768d8930b1ca8004164b",
+    "path": "skills/cinetic-studio"
+  },
+  "hyperframes": {
+    "repo": "heygen-com/hyperframes",
+    "ref": "a06b2f699b83fe53d987c3158f31c94f91ee1a5c",
+    "path": "skills/hyperframes"
+  },
+  "threejs-animation": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "0e181866f095b5f06d005133876e926515390d95",
+    "path": "skills/threejs-animation"
+  },
+  "threejs-fundamentals": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "0e181866f095b5f06d005133876e926515390d95",
+    "path": "skills/threejs-fundamentals"
+  },
+  "threejs-lighting": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "0e181866f095b5f06d005133876e926515390d95",
+    "path": "skills/threejs-lighting"
+  },
+  "threejs-materials": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "0e181866f095b5f06d005133876e926515390d95",
+    "path": "skills/threejs-materials"
+  },
+  "gsap-core": {
+    "repo": "greensock/gsap-skills",
+    "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "path": "skills/gsap-core"
+  },
+  "gsap-scrolltrigger": {
+    "repo": "greensock/gsap-skills",
+    "ref": "aed9cfd3277740755f6bfc1155c7aa645403b760",
+    "path": "skills/gsap-scrolltrigger"
+  },
+  "frontend-design": {
+    "repo": "anthropics/skills",
+    "ref": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "path": "skills/frontend-design"
+  }
+}

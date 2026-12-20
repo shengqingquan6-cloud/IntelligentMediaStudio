@@ -1,0 +1,13 @@
+#!/bin/zsh
+set -eu
+root=${0:A:h:h:h}
+s="$root/工具/studio"
+export PATH="$s/web/node_modules/.bin:$root/工具/LosslessCut.app/Contents/Resources:$s/py/bin:$PATH"
+export NODE_PATH="$s/web/node_modules"
+export CHROME_PATH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+export HYPERFRAMES_BROWSER_PATH="$CHROME_PATH" HYPERFRAMES_TELEMETRY_DISABLED=1
+case "$1" in
+ cinetic) shift; exec "$s/py/bin/python" "$root/.agents/skills/cinetic-studio/scripts/$1.py" "${@:2}";;
+ manim) shift; exec "$s/ce/bin/python" -m manim "$@";;
+ remotion|hyperframes|vite|node) exec "$@";;
+esac
