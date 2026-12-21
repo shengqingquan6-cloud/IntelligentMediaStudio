@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent
 HOME = ROOT/'.studio'
 PACKS = {
     'photo': ('摄影 · RAW 解码', 450, 'rawpy==0.28.0', 'import rawpy, numpy; assert rawpy.imread'),
-    'video': ('剪辑 · 场景检测', 850, 'scenedetect==0.7.4 opencv-python-headless==4.12.0.88', 'import cv2, scenedetect; assert scenedetect.ContentDetector()'),
+    'video': ('剪辑 · 场景检测', 850, 'scenedetect-headless==0.7.4 opencv-python-headless==4.12.0.88', 'import cv2, scenedetect; assert scenedetect.ContentDetector()'),
     'motion': ('动画 · MoviePy 视频合成', 550, 'moviepy==2.2.1', 'from moviepy import ColorClip; assert ColorClip((4,4),color=(1,2,3)).get_frame(0).shape==(4,4,3)'),
     '3d': ('三维 · 网格与网页场景', 450, 'trimesh==5.2.5', 'import trimesh; assert len(trimesh.creation.box().faces)==12'),
     'web': ('网页 H5 · GSAP 动效', 60, '', ''),
