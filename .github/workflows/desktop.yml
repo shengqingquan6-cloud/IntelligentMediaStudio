@@ -1,0 +1,30 @@
+name: Desktop
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  launch:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: Studio Test
+      - name: macOS bootstrap and test
+        if: runner.os == 'macOS'
+        working-directory: Studio Test
+        run: |
+          ./Start-Mac.command check
+          ./Start-Mac.command test
+      - name: Windows bootstrap and test
+        if: runner.os == 'Windows'
+        working-directory: Studio Test
+        shell: cmd
+        run: |
+          call Start-Windows.cmd check || exit /b 1
+          call Start-Windows.cmd test || exit /b 1

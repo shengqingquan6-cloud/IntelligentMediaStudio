@@ -29,3 +29,5 @@ node_modules/
 !/Skills/three-web-scene/
 !/Skills/video-selects/
 !/Skills/visual-identity-kit/
+
+/.studio/
