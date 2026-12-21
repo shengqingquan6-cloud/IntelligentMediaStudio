@@ -12,17 +12,27 @@
 | 网页或 H5 | 用照片做一页手机端滚动相册，支持点按放大，保留网页源码与本地预览。 |
 | 融媒体作品 | 围绕同一个主题，制作一组照片、一条短片和一个交互页面，统一字体、配色和素材编号。 |
 
-## 快速开始
+## 下载后双击启动
 
-在 macOS 上准备 Git、Python 3 和 Codex。以下命令使用虚构示例，仅创建目录和说明文件，无需下载媒体模型。
+[下载最新 ZIP](https://github.com/shengqingquan6-cloud/IntelligentMediaStudio/archive/refs/heads/main.zip) · [双平台测试](https://github.com/shengqingquan6-cloud/IntelligentMediaStudio/actions/workflows/desktop.yml) · [MIT © 2026 SQQ](LICENSE)
 
-```sh
-git clone https://github.com/shengqingquan6-cloud/IntelligentMediaStudio.git
-cd IntelligentMediaStudio
-./活动管理 新建 "2030.01.01+城市观察"
-./活动管理
-./活动管理 空间检查 "2030.01.01+城市观察"
-```
+**完整解压**到自己的可写文件夹，保留目录结构。避免在压缩包内直接运行。首次启动需要联网，基础功能无需 Git、管理员权限、预装 Python 或 Codex。
+
+| 平台 | 双击入口 | 终端备用命令（在解压目录执行） |
+|---|---|---|
+| macOS，Apple Silicon 或 Intel | `Start-Mac.command` | `bash Start-Mac.command` |
+| Windows 10/11 x64，NTFS | `Start-Windows.cmd` | `.\Start-Windows.cmd` |
+
+启动器从官方 GitHub 下载并校验 uv，自动选择或下载 Python 3.12，在本地 .studio 中准备 Pillow 和自带 FFmpeg 的 imageio-ffmpeg，并连接项目技能目录。首次安装请等待菜单出现。以后双击同一个文件即可。仅运行来自可信仓库的文件，不要关闭系统安全保护。
+
+### 试做第一件作品
+
+1. 按 **1**，输入 `2030.01.01+城市观察`，自动创建四个工作目录。已有同名项目不会被覆盖。
+2. 把普通 JPG 或 MP4 复制到该项目的「素材」文件夹。按 **4** 导出最长边 1920 像素以内的 JPEG 预览，或按 **5** 输入文件名和起点、时长（如 `10 5`）生成 H.264 片段。
+3. 到「成片」查看结果。重复导出自动编号。按 **2** 查看项目，按 **3** 只读统计文件大小。按 **0** 退出。
+4. 要用 AI 协作，在已安装的 Codex 中打开整个工作室目录。按 **6** 可选装已审查的上游技能，需要 Codex 内置 skill-installer。无需一次装齐。
+
+基础导出用于普通素材预览，不保证保留 RAW、HDR、多音轨、全景信息和色彩配置。保留原件。升级前备份「活动」和自定义技能。若遇下载错误，检查 GitHub、PyPI 网络访问后重试。可在终端给启动命令追加 `check` 检查环境，或追加 `test` 用临时样片自检。
 
 | 位置 | 放什么 | 是否同步 |
 |---|---|---|
@@ -41,22 +51,23 @@ cd IntelligentMediaStudio
 3. 正式导出时保留旧版本和可编辑工程。素材不得擅自上传，纪实内容保留事实依据。
 4. 交付后只读统计空间。检查重建条件，获得明确授权后才清理中间文件。
 
-在 Codex 中打开克隆的文件夹，按需选用技能。目录管理可以直接运行。剪辑、渲染、转写等命令需要先按环境说明配置本机软件。
+高级扩展按需配置。工作室的 zsh 专业命令仅适用于配置好相应工具的 Mac。双击安装不包含 Blender、Whisper 模型、专业摄影软件、Node 动画环境或外部 AI 服务。
 
 ## 七类技能与工具
 
 [技能索引](Skills/技能索引.md)覆盖摄影与调色、图片设计、剪辑与字幕、动画特效、三维、网页 H5 和融媒体策划。10 项工作室自编技能直接收录，16 项第三方技能来自 9 个仓库，遵循各自许可。版本固定在建档时核对的上游提交，可能与旧机器上的本地修订不同。
 
 ```sh
-python3 restore.py --list
-python3 restore.py frontend-design
+bash Start-Mac.command restore --list
+bash Start-Mac.command restore frontend-design
+# Windows 对应命令为 .\Start-Windows.cmd restore frontend-design
 ```
 
 恢复脚本使用 Codex 的 skill-installer，按名称下载到项目 Skills，跳过已有目录。安装前请审查来源与权限。附加模型、字体、API 与软件需要另行配置。详见[工具与环境](相关项目/环境.md)和[工作室规则](AGENTS.md)。
 
 ## 使用范围
 
-欢迎下载本仓库的原创框架、脚本和自编技能，在自己的创作项目中使用和修改。第三方软件与技能请按各自许可使用。本仓库没有打包任何个人作品。
+原创框架、脚本、文档与自编技能采用 [MIT License](LICENSE)，Copyright © 2026 SQQ。第三方软件与技能请按各自许可使用。本仓库没有打包任何个人作品。
 
 ## 更新与隐私
 

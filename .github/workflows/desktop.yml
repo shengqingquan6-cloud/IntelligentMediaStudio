@@ -15,15 +15,20 @@ jobs:
         with:
           persist-credentials: false
           path: Studio Test
+      - name: Extract source ZIP including plain-text link placeholders
+        shell: bash
+        run: |
+          git -C "Studio Test" archive --format=zip HEAD > studio.zip
+          python -X utf8 -m zipfile -e studio.zip "中文 Studio"
       - name: macOS bootstrap and test
         if: runner.os == 'macOS'
-        working-directory: Studio Test
+        working-directory: 中文 Studio
         run: |
-          ./Start-Mac.command check
-          ./Start-Mac.command test
+          bash Start-Mac.command check
+          bash Start-Mac.command test
       - name: Windows bootstrap and test
         if: runner.os == 'Windows'
-        working-directory: Studio Test
+        working-directory: 中文 Studio
         shell: cmd
         run: |
           call Start-Windows.cmd check || exit /b 1
