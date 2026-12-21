@@ -27,6 +27,8 @@ jobs:
           bash Start-Mac.command check
           bash Start-Mac.command restore --list
           bash Start-Mac.command test
+          bash Start-Mac.command modules photo video motion 3d web
+          bash Start-Mac.command modules photo video motion 3d web
       - name: Windows bootstrap and test
         if: runner.os == 'Windows'
         working-directory: 中文 Studio
@@ -35,3 +37,5 @@ jobs:
           call Start-Windows.cmd check || exit /b 1
           call Start-Windows.cmd restore --list || exit /b 1
           call Start-Windows.cmd test || exit /b 1
+          call Start-Windows.cmd modules photo video motion 3d web || exit /b 1
+          call Start-Windows.cmd modules photo video motion 3d web || exit /b 1

@@ -87,7 +87,7 @@ def media(action,p,filename,start=0,duration=10):
 
 def main():
     ap=argparse.ArgumentParser()
-    ap.add_argument('action',nargs='?',choices=['check','list','new','space','photo','cut','restore','test'])
+    ap.add_argument('action',nargs='?',choices=['check','list','new','space','photo','cut','restore','modules','test'])
     ap.add_argument('args',nargs=argparse.REMAINDER)
     a=ap.parse_args()
     n=initialize()
@@ -99,10 +99,10 @@ def main():
         return smoke.run()
     while True:
         if not a.action:
-            print('1 新建作品  2 查看作品  3 统计空间  4 导出图片  5 截取视频  6 可选技能  0 退出')
+            print('1 新建作品  2 查看作品  3 统计空间  4 导出图片  5 截取视频  6 可选技能  7 专业模块  0 退出')
             k=input('请选择 > ').strip()
             if k=='0':return
-            action=dict(zip('123456',['new','list','space','photo','cut','restore'])).get(k)
+            action=dict(zip('1234567',['new','list','space','photo','cut','restore','modules'])).get(k)
             if not action:continue
         else: action=a.action
         try:
@@ -110,6 +110,9 @@ def main():
             if action=='list':
                 for p in sorted(WORK.iterdir(),reverse=True):
                     if p.is_dir() and not p.is_symlink():print(p.name)
+            elif action=='modules':
+                import modules
+                modules.manage(a.args,not a.action)
             elif action=='restore':
                 args=a.args
                 if not a.action:
