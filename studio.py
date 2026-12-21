@@ -88,7 +88,7 @@ def media(action,p,filename,start=0,duration=10):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument('action',nargs='?',choices=['check','list','new','space','photo','cut','restore','test'])
-    ap.add_argument('args',nargs='*')
+    ap.add_argument('args',nargs=argparse.REMAINDER)
     a=ap.parse_args()
     n=initialize()
     import imageio_ffmpeg as ff

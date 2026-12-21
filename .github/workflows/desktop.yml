@@ -25,6 +25,7 @@ jobs:
         working-directory: 中文 Studio
         run: |
           bash Start-Mac.command check
+          bash Start-Mac.command restore --list
           bash Start-Mac.command test
       - name: Windows bootstrap and test
         if: runner.os == 'Windows'
@@ -32,4 +33,5 @@ jobs:
         shell: cmd
         run: |
           call Start-Windows.cmd check || exit /b 1
+          call Start-Windows.cmd restore --list || exit /b 1
           call Start-Windows.cmd test || exit /b 1
